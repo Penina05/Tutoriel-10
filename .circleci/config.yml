@@ -19,7 +19,7 @@ jobs:
 
       - run:
           name: Install Android SDK
-          command: sdkmanager "platforms;android-37"
+          command: sdkmanager --channel=3 "platforms;android-37"
 
       - run:
           name: Make Gradle executable

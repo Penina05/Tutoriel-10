@@ -40,3 +40,8 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 }
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    providers.gradleProperty("junitDir").orNull?.let {
+        reports.junitXml.outputLocation.set(file(it))
+    }
+}

@@ -1,0 +1,8 @@
+---
+name: android unit tests
+discover: |
+  find app/src/test -type f -name '*Test.java' | sed -e 's#^app/src/test/java/##' -e 's#\.java$##' -e 's#/#.#g'
+run: |
+  ./gradlew testDebugUnitTest --rerun -PjunitDir="<< outputs.junit-directory >>" $(printf -- '--tests %s ' << test.atoms >>)
+options:
+  store-test-results: true
